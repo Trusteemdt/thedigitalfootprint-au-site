@@ -16,6 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.075rem;line-height:1.65;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 main{max-width:34rem;width:100%;background:var(--card);border:1px solid var(--ink);padding:2.6rem 2rem 2.2rem;text-align:center}
+.mark{display:block;margin:0 auto 1.2rem;height:110px;width:auto}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);display:block;margin-bottom:.9rem}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,7.5vw,2.9rem);line-height:1.05;margin:0 0 1.4rem}
 hr{border:0;border-top:1px solid var(--rule);margin:1.4rem 0}
@@ -29,6 +30,7 @@ a{color:inherit}
 </head>
 <body>
 <main>
+  <a href="https://thedigitalfootprint.com.au/" aria-label="The Digital Footprint, main site"><img class="mark" id="tdf-logo" alt="The Digital Footprint" height="110"></a>
   <span class="eyebrow">Alternate address</span>
   <h1>The Digital Footprint</h1>
   <hr>
@@ -37,5 +39,6 @@ a{color:inherit}
   <a class="btn" href="https://thedigitalfootprint.com.au/">Go to thedigitalfootprint.com.au</a>
   <p class="small">mark@marktucker.com.au</p>
 </main>
+<script>fetch('https://marktucker.com.au/img/logo.b64').then(function(r){return r.text()}).then(function(t){var u='data:image/png;base64,'+t.trim();document.getElementById('tdf-logo').src=u;var l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=u;document.head.appendChild(l)}).catch(function(){});</script>
 </body>
 </html>
